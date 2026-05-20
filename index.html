@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>اتفاقية ميناماتا بشأن الزئبق | مجلة تفاعلية</title>
+  <style>
+    :root{
+      --bg:#fffdf8;
+      --ink:#17212b;
+      --muted:#64717f;
+      --burgundy:#5c1d24;
+      --burgundy2:#351016;
+      --gold:#d8b45a;
+      --gold2:#a77718;
+      --cream:#fff6df;
+      --paper:#ffffff;
+      --line:#eadfc7;
+      --green:#176b55;
+      --blue:#183b66;
+      --shadow:0 24px 65px rgba(92,29,36,.16);
+      --shadow2:0 14px 34px rgba(0,0,0,.09);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:"Segoe UI", Tahoma, Arial, sans-serif;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(216,180,90,.22), transparent 28%),
+        radial-gradient(circle at 90% 85%, rgba(92,29,36,.13), transparent 32%),
+        linear-gradient(135deg,#fff 0%, #fff7e6 48%, #fff 100%);
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(92,29,36,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(92,29,36,.035) 1px, transparent 1px);
+      background-size:34px 34px;
+      mask-image:linear-gradient(to bottom, transparent, #000 18%, #000 85%, transparent);
+    }
+
+    .designer-badge{
+      position:fixed;
+      top:12px;
+      left:12px;
+      z-index:40;
+      background:linear-gradient(135deg,var(--burgundy),var(--burgundy2));
+      color:#fff;
+      padding:9px 15px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:.82rem;
+      box-shadow:0 10px 25px rgba(0,0,0,.18);
+      border:1px solid rgba(216,180,90,.75);
+      backdrop-filter:blur(6px);
+      max-width:calc(100vw - 24px);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .app{
+      height:100dvh;
+      width:100%;
+      display:grid;
+      grid-template-rows:auto 1fr auto;
+      gap:10px;
+      padding:clamp(8px,1.8vw,18px);
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(216,180,90,.55);
+      border-radius:var(--radius);
+      background:
+        linear-gradient(135deg, rgba(92,29,36,.985), rgba(53,16,22,.985)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23d8b45a' stroke-opacity='.16' stroke-width='1'%3E%3Ccircle cx='80' cy='80' r='38'/%3E%3Cpath d='M0 80h160M80 0v160M24 24l112 112M136 24L24 136'/%3E%3C/g%3E%3C/svg%3E");
+      box-shadow:var(--shadow);
+      padding:clamp(12px,2vw,22px);
+      color:white;
+      transform-style:preserve-3d;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto -20% -75% -20%;
+      height:120%;
+      background:radial-gradient(circle, rgba(216,180,90,.24), transparent 62%);
+      animation:glow 5s ease-in-out infinite alternate;
+      pointer-events:none;
+    }
+    @keyframes glow{from{transform:translateY(0) scale(1)}to{transform:translateY(-16px) scale(1.07)}}
+
+    .hero-grid{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:14px;
+      align-items:center;
+      padding-inline-start:clamp(0px,10vw,70px);
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      width:max-content;
+      max-width:100%;
+      padding:6px 12px;
+      border:1px solid rgba(216,180,90,.68);
+      border-radius:999px;
+      color:#ffe9ad;
+      font-size:clamp(.68rem,1.45vw,.88rem);
+      background:rgba(255,255,255,.07);
+      backdrop-filter:blur(6px);
+    }
+    h1{
+      margin:8px 0 5px;
+      font-size:clamp(1.05rem,4vw,2.18rem);
+      line-height:1.25;
+      letter-spacing:-.3px;
+    }
+    .subtitle{
+      margin:0;
+      color:#f4dfaf;
+      font-size:clamp(.72rem,1.8vw,.98rem);
+      line-height:1.65;
+      max-width:920px;
+    }
+    .seal{
+      width:clamp(72px,13vw,112px);
+      aspect-ratio:1;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      color:#331016;
+      font-weight:900;
+      font-size:clamp(.68rem,1.55vw,.92rem);
+      background:radial-gradient(circle at 35% 25%, #fff7d5 0 18%, #d8b45a 45%, #a77718 100%);
+      border:4px solid rgba(255,255,255,.86);
+      box-shadow:0 18px 40px rgba(0,0,0,.26);
+      animation:float 4s ease-in-out infinite;
+    }
+    @keyframes float{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-8px) rotateY(-8deg)}}
+
+    .layout{
+      min-height:0;
+      display:grid;
+      grid-template-columns:minmax(225px,300px) 1fr;
+      gap:12px;
+      perspective:1200px;
+    }
+
+    .tabs{
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      padding:10px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.78);
+      box-shadow:var(--shadow2);
+      overflow:auto;
+      transform:rotateY(-3deg);
+      transform-origin:right center;
+    }
+    .tab{
+      border:0;
+      cursor:pointer;
+      text-align:right;
+      border-radius:16px;
+      padding:11px 12px;
+      background:#fff;
+      color:var(--ink);
+      box-shadow:0 7px 18px rgba(0,0,0,.05);
+      border:1px solid rgba(216,180,90,.24);
+      transition:.25s ease;
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:10px;
+      align-items:center;
+      font-family:inherit;
+    }
+    .tab:hover{transform:translateX(-5px) translateZ(10px); border-color:rgba(216,180,90,.8)}
+    .tab.active{
+      background:linear-gradient(135deg,var(--burgundy),var(--burgundy2));
+      color:#fff;
+      border-color:var(--gold);
+      box-shadow:0 12px 28px rgba(92,29,36,.24);
+    }
+    .tab .icon{
+      width:33px;height:33px;border-radius:12px;display:grid;place-items:center;
+      background:var(--cream);font-size:1.02rem;
+    }
+    .tab.active .icon{background:linear-gradient(135deg,#fff5cd,var(--gold));color:var(--burgundy2)}
+    .tab strong{font-size:.88rem}
+    .tab small{display:block;color:var(--muted);margin-top:2px;font-size:.68rem}
+    .tab.active small{color:#f1dca9}
+
+    .magazine{
+      min-height:0;
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:linear-gradient(90deg, rgba(234,223,199,.65) 0 1.5%, transparent 1.5% 98.5%, rgba(234,223,199,.65) 98.5%),
+                 rgba(255,255,255,.88);
+      box-shadow:var(--shadow2);
+      transform-style:preserve-3d;
+    }
+    .magazine::before{
+      content:"";
+      position:absolute;
+      inset:0 50% 0 auto;
+      width:2px;
+      background:linear-gradient(to bottom, transparent, rgba(92,29,36,.18), transparent);
+      z-index:1;
+      pointer-events:none;
+    }
+    .panel{
+      display:none;
+      height:100%;
+      min-height:0;
+      overflow:auto;
+      padding:clamp(13px,2.1vw,24px);
+      animation:pageFlip .46s ease both;
+      background:
+        linear-gradient(90deg, rgba(216,180,90,.045), transparent 12%, transparent 88%, rgba(92,29,36,.035)),
+        var(--paper);
+      border-radius:var(--radius);
+    }
+    .panel.active{display:block}
+    @keyframes pageFlip{
+      from{opacity:0; transform:rotateY(8deg) translateX(14px)}
+      to{opacity:1; transform:rotateY(0) translateX(0)}
+    }
+
+    .section-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      border-bottom:1px solid var(--line);
+      padding-bottom:12px;
+      margin-bottom:14px;
+    }
+    .section-title{
+      margin:0;color:var(--burgundy);font-size:clamp(1.02rem,2.7vw,1.62rem);line-height:1.35;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+      background:linear-gradient(135deg,#fff7dc,#f2dfaa);
+      color:#4d2300;padding:8px 12px;border-radius:999px;
+      border:1px solid rgba(167,119,24,.3);font-weight:800;font-size:.74rem;
+    }
+    .lead{
+      line-height:1.9;color:#283540;margin:0 0 12px;
+      font-size:clamp(.88rem,1.75vw,1rem);
+    }
+    .note{
+      border-right:5px solid var(--gold);
+      background:linear-gradient(135deg,#fffaf0,#fff);
+      border-radius:16px;
+      padding:12px 14px;
+      line-height:1.8;
+      margin:12px 0;
+      color:#2f3d49;
+      box-shadow:0 10px 24px rgba(0,0,0,.045);
+    }
+    .cards{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px;
+    }
+    .info-card{
+      position:relative;overflow:hidden;background:var(--card);
+      border:1px solid rgba(216,180,90,.35);border-radius:18px;
+      padding:13px 14px;box-shadow:0 10px 25px rgba(0,0,0,.045);
+      transform-style:preserve-3d;
+      transition:.25s ease;
+    }
+    .info-card:hover{transform:translateY(-4px) rotateX(1.5deg);box-shadow:0 16px 35px rgba(92,29,36,.12)}
+    .info-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--gold),var(--burgundy))}
+    .info-card h3{margin:0 0 7px;color:var(--burgundy);font-size:.98rem}
+    .info-card p,.info-card li{color:#33424f;line-height:1.72;margin:0;font-size:.88rem}
+    ul.clean{margin:0;padding:0 18px 0 0}
+    .timeline{display:grid;gap:9px;margin-top:12px}
+    .time-item{
+      display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:start;background:#fff;
+      border:1px solid rgba(216,180,90,.35);border-radius:18px;padding:12px;
+      box-shadow:0 8px 18px rgba(0,0,0,.04);
+    }
+    .year{
+      background:linear-gradient(135deg,var(--burgundy),var(--burgundy2));color:#fff;
+      border-radius:14px;padding:9px;text-align:center;font-weight:900;
+      box-shadow:0 8px 18px rgba(92,29,36,.18);
+    }
+    .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch;margin-top:14px}
+    .flow-step{
+      min-height:88px;border-radius:18px;padding:11px 8px;text-align:center;display:grid;place-items:center;
+      background:linear-gradient(180deg,#fff,#fff8e6);border:1px solid rgba(216,180,90,.35);
+      position:relative;font-weight:800;color:#3c2730;line-height:1.45;font-size:.86rem;
+    }
+    .flow-step:not(:last-child)::after{
+      content:"←";position:absolute;left:-14px;top:50%;transform:translateY(-50%);
+      color:var(--burgundy);font-size:1.25rem;font-weight:900;
+    }
+
+    .mini-table{
+      width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:16px;
+      border:1px solid var(--line);background:#fff;margin-top:12px;font-size:.86rem;
+    }
+    .mini-table th,.mini-table td{padding:10px 11px;border-bottom:1px solid #f0e5cf;vertical-align:top;line-height:1.65}
+    .mini-table th{background:linear-gradient(135deg,var(--burgundy),var(--burgundy2));color:#fff;text-align:right}
+    .mini-table tr:last-child td{border-bottom:0}
+    .mini-table td:first-child{font-weight:800;color:var(--burgundy)}
+    .sources{display:grid;gap:8px;margin-top:14px}
+    .source{padding:10px 12px;border-radius:14px;background:#fff;border:1px solid rgba(216,180,90,.28);color:#33424f;font-size:.84rem;line-height:1.65}
+    .source a{color:var(--burgundy);font-weight:800;text-decoration:none}
+    footer{
+      display:flex;align-items:center;justify-content:center;gap:10px;color:#715f45;font-size:.73rem;padding:0 4px;
+    }
+    .progress{height:5px;border-radius:99px;background:#eadfc7;overflow:hidden;flex:1;max-width:420px}
+    .progress span{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--gold),var(--burgundy));border-radius:99px;transition:.3s ease}
+
+    .welcome{
+      position:fixed;
+      inset:0;
+      z-index:100;
+      display:grid;
+      place-items:center;
+      padding:18px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(216,180,90,.20), transparent 28%),
+        linear-gradient(135deg, rgba(53,16,22,.96), rgba(92,29,36,.94));
+      color:#fff;
+      transition:.55s ease;
+    }
+    .welcome.hide{opacity:0;visibility:hidden;transform:scale(1.03)}
+    .cover{
+      width:min(760px,100%);
+      border:1px solid rgba(216,180,90,.8);
+      border-radius:32px;
+      padding:clamp(22px,5vw,44px);
+      text-align:center;
+      background:
+        linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.035)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23d8b45a' stroke-opacity='.19' stroke-width='1'%3E%3Ccircle cx='110' cy='110' r='55'/%3E%3Ccircle cx='110' cy='110' r='82'/%3E%3Cpath d='M0 110h220M110 0v220M32 32l156 156M188 32L32 188'/%3E%3C/g%3E%3C/svg%3E");
+      box-shadow:0 30px 90px rgba(0,0,0,.35);
+      backdrop-filter:blur(9px);
+      transform-style:preserve-3d;
+      animation:coverIn .8s ease both;
+    }
+    @keyframes coverIn{from{opacity:0;transform:rotateY(-12deg) translateY(20px)}to{opacity:1;transform:rotateY(0) translateY(0)}}
+    .cover .label{
+      display:inline-block;
+      color:#ffe6a3;
+      border:1px solid rgba(216,180,90,.65);
+      border-radius:999px;
+      padding:7px 14px;
+      font-weight:800;
+      margin-bottom:14px;
+      background:rgba(255,255,255,.06);
+    }
+    .cover h2{font-size:clamp(1.35rem,5vw,2.7rem);margin:0 0 12px;line-height:1.25}
+    .cover p{margin:0 auto 10px;line-height:1.8;color:#f8e7ba;max-width:680px;font-size:clamp(.9rem,2.5vw,1.12rem)}
+    .team{
+      margin:18px auto;
+      display:grid;
+      gap:8px;
+      max-width:560px;
+      text-align:right;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(216,180,90,.45);
+      border-radius:20px;
+      padding:14px 16px;
+    }
+    .team div{line-height:1.6}
+    .team strong{color:#fff2c7}
+    .start-btn{
+      margin-top:10px;
+      border:0;
+      cursor:pointer;
+      color:#351016;
+      font-family:inherit;
+      font-weight:900;
+      padding:13px 28px;
+      border-radius:999px;
+      background:linear-gradient(135deg,#fff6cf,var(--gold));
+      box-shadow:0 16px 34px rgba(0,0,0,.22);
+      transition:.25s ease;
+    }
+    .start-btn:hover{transform:translateY(-3px) scale(1.02)}
+
+    @media (max-width: 880px){
+      .designer-badge{font-size:.7rem;padding:7px 10px;top:8px;left:8px}
+      .app{gap:8px;padding:8px}
+      .hero{padding:12px;border-radius:18px}
+      .hero-grid{grid-template-columns:1fr;padding-inline-start:0}
+      .seal{display:none}
+      .layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+      .tabs{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:8px;border-radius:18px;scroll-snap-type:x mandatory;transform:none}
+      .tab{min-width:185px;scroll-snap-align:start;padding:10px}
+      .tab:hover{transform:none}
+      .cards{grid-template-columns:1fr}
+      .flow{grid-template-columns:1fr}
+      .flow-step:not(:last-child)::after{content:"↓";left:50%;top:auto;bottom:-18px;transform:translateX(-50%)}
+      .time-item{grid-template-columns:72px 1fr}
+      .section-head{align-items:flex-start;flex-direction:column}
+      .badge{white-space:normal}
+      footer{font-size:.65rem}
+      .magazine::before{display:none}
+    }
+    @media (max-width:430px){
+      h1{font-size:1rem}.subtitle{font-size:.7rem}.eyebrow{font-size:.64rem}
+      .tab{min-width:158px}.tab strong{font-size:.75rem}.tab small{font-size:.61rem}
+      .panel{padding:11px}.mini-table{font-size:.75rem}.mini-table th,.mini-table td{padding:8px}
+      .info-card p,.info-card li,.lead{font-size:.8rem}
+      .cover{border-radius:24px}.team{font-size:.85rem}
+    }
+    @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="designer-badge">✨ تم إعداد الصفحة من قبل المعلمة حفصة طيبي ومشاركة الطالبات المها المناعي وسلمى فراس</div>
+
+  <div class="welcome" id="welcome">
+    <section class="cover" role="dialog" aria-label="صفحة افتتاحية">
+      <span class="label">مجلة تفاعلية تعليمية</span>
+      <h2>اتفاقية ميناماتا بشأن الزئبق</h2>
+      <p>صفحة رقمية فاخرة تعرض تفاصيل الاتفاقية الدولية التي نشأت بعد كارثة ميناماتا، وتوضح أهدافها وبنودها والدول المشاركة فيها ودورها في حماية الإنسان والبيئة.</p>
+      <div class="team">
+        <div><strong>إعداد الصفحة:</strong> المعلمة حفصة طيبي</div>
+        <div><strong>بمشاركة الطالبات:</strong> المها المناعي، سلمى فراس</div>
+        <div><strong>موضوع البحث:</strong> التلوث بالزئبق ومرض ميناماتا والحلول الذكية والمستدامة</div>
+      </div>
+      <button class="start-btn" id="startBtn">ابدأ التصفح الآن</button>
+    </section>
+  </div>
+
+  <main class="app">
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">🌍 معاهدة عالمية لحماية صحة الإنسان والبيئة</div>
+          <h1>اتفاقية ميناماتا بشأن الزئبق</h1>
+          <p class="subtitle">مجلة تفاعلية بتبويبات تعرض: تاريخ الاتفاقية، الدول المشاركة، البنود الأساسية، المنتجات، الانبعاثات، النفايات، التعدين، قطر والاستدامة، وقيمة الاتفاقية في البحث.</p>
+        </div>
+        <div class="seal">Minamata<br>Convention<br>2013</div>
+      </div>
+    </header>
+
+    <section class="layout">
+      <nav class="tabs" aria-label="تبويبات اتفاقية ميناماتا">
+        <button class="tab active" data-tab="overview"><span class="icon">📌</span><span><strong>لمحة عامة</strong><small>ما الاتفاقية؟</small></span></button>
+        <button class="tab" data-tab="dates"><span class="icon">🗓️</span><span><strong>متى وأين؟</strong><small>التاريخ والمكان</small></span></button>
+        <button class="tab" data-tab="countries"><span class="icon">🌐</span><span><strong>الدول المشاركة</strong><small>انتشار عالمي</small></span></button>
+        <button class="tab" data-tab="articles"><span class="icon">📜</span><span><strong>البنود</strong><small>تفصيل الاتفاقية</small></span></button>
+        <button class="tab" data-tab="products"><span class="icon">💡</span><span><strong>المنتجات</strong><small>حظر واستبدال</small></span></button>
+        <button class="tab" data-tab="emissions"><span class="icon">🏭</span><span><strong>الانبعاثات</strong><small>هواء وماء وتربة</small></span></button>
+        <button class="tab" data-tab="waste"><span class="icon">📦</span><span><strong>النفايات</strong><small>تخزين آمن</small></span></button>
+        <button class="tab" data-tab="gold"><span class="icon">⛏️</span><span><strong>تعدين الذهب</strong><small>أكبر مصادر الخطر</small></span></button>
+        <button class="tab" data-tab="health"><span class="icon">🧠</span><span><strong>الصحة</strong><small>الأطفال والأجنة</small></span></button>
+        <button class="tab" data-tab="qatar"><span class="icon">🇶🇦</span><span><strong>قطر</strong><small>استدامة وربط محلي</small></span></button>
+        <button class="tab" data-tab="study"><span class="icon">🏆</span><span><strong>قيمة للبحث</strong><small>كيف يفيدنا؟</small></span></button>
+        <button class="tab" data-tab="sources"><span class="icon">📚</span><span><strong>المراجع</strong><small>توثيق علمي</small></span></button>
+      </nav>
+
+      <div class="magazine">
+        <article class="panel active" id="overview">
+          <div class="section-head">
+            <h2 class="section-title">ما هي اتفاقية ميناماتا؟</h2>
+            <span class="badge">Global treaty on mercury</span>
+          </div>
+          <p class="lead">اتفاقية ميناماتا بشأن الزئبق هي معاهدة دولية تابعة للأمم المتحدة تهدف إلى حماية صحة الإنسان والبيئة من الانبعاثات والإطلاقات الناتجة عن الزئبق ومركباته. جاءت الاتفاقية بعد إدراك عالمي بأن الزئبق لا يبقى محصورًا داخل حدود دولة واحدة، بل يمكنه الانتقال عبر الهواء والماء والغذاء، ثم التراكم داخل الكائنات الحية والسلسلة الغذائية.</p>
+          <div class="note">سُمّيت الاتفاقية باسم “ميناماتا” تخليدًا لكارثة مدينة ميناماتا اليابانية، حيث تسببت مياه صناعية ملوثة بميثيل الزئبق في تسمم السكان عبر الأسماك والقشريات، وظهرت أضرار عصبية شديدة خصوصًا لدى الأطفال والأجنة.</div>
+          <div class="cards">
+            <div class="info-card"><h3>الفكرة الكبرى</h3><p>الوقاية من الزئبق تبدأ من المصدر: تقليل الإنتاج والاستخدام، مراقبة الانبعاثات، إدارة النفايات، واستبدال المنتجات ببدائل آمنة.</p></div>
+            <div class="info-card"><h3>لماذا اتفاقية عالمية؟</h3><p>لأن الزئبق ملوث عابر للحدود، وقد يبقى في الغلاف الجوي لفترات طويلة وينتقل قبل أن يترسب في المياه والتربة.</p></div>
+            <div class="info-card"><h3>ما الذي تنظمه؟</h3><p>تنظم الاتفاقية مصادر إمداد الزئبق وتجارته، المنتجات المحتوية عليه، العمليات الصناعية، الانبعاثات، الإطلاقات، التخزين، النفايات، والمواقع الملوثة.</p></div>
+            <div class="info-card"><h3>الهدف النهائي</h3><p>تقليل مستويات الزئبق عالميًا وحماية الإنسان والبيئة، مع دعم الدول في الانتقال إلى بدائل وتقنيات أكثر أمانًا.</p></div>
+          </div>
+        </article>
+
+        <article class="panel" id="dates">
+          <div class="section-head">
+            <h2 class="section-title">متى تمت الاتفاقية؟ وأين؟</h2>
+            <span class="badge">من المفاوضات إلى التنفيذ</span>
+          </div>
+          <div class="timeline">
+            <div class="time-item"><div class="year">يناير 2013</div><p class="lead">تم الاتفاق على نص الاتفاقية في جنيف في الدورة الخامسة للجنة التفاوض الحكومية الدولية، بعد مفاوضات طويلة حول كيفية التحكم في الزئبق عالميًا.</p></div>
+            <div class="time-item"><div class="year">10 أكتوبر 2013</div><p class="lead">اعتمدت الاتفاقية رسميًا في كوماموتو باليابان خلال مؤتمر المفوضين، واختير اسم “ميناماتا” للتأكيد على الدرس التاريخي لكارثة التلوث بميثيل الزئبق.</p></div>
+            <div class="time-item"><div class="year">16 أغسطس 2017</div><p class="lead">دخلت الاتفاقية حيّز التنفيذ بعد الوصول إلى عدد التصديقات المطلوب، وأصبحت التزاماتها قابلة للتطبيق على الدول الأطراف.</p></div>
+            <div class="time-item"><div class="year">2025</div><p class="lead">وصلت الاتفاقية إلى 153 طرفًا وفق بيانات برنامج الأمم المتحدة للبيئة، مما يعكس توسع الالتزام العالمي بقضية الزئبق.</p></div>
+          </div>
+        </article>
+
+        <article class="panel" id="countries">
+          <div class="section-head">
+            <h2 class="section-title">الدول المشاركة في اتفاقية ميناماتا</h2>
+            <span class="badge">انتشار عالمي واسع</span>
+          </div>
+          <p class="lead">تشارك في الاتفاقية دول من مختلف القارات، وتشمل دولًا صناعية كبرى ودولًا نامية ودولًا خليجية وعربية. ويعكس ذلك أن مشكلة الزئبق ليست محلية أو تاريخية فقط، بل قضية بيئية وصحية عالمية.</p>
+          <div class="cards">
+            <div class="info-card"><h3>دول خليجية وعربية</h3><p>من الدول الخليجية والعربية المرتبطة بالاتفاقية: قطر، السعودية، الإمارات، الكويت، عُمان، البحرين، إضافة إلى دول عربية أخرى تشارك في الجهود الدولية للحد من الزئبق.</p></div>
+            <div class="info-card"><h3>دول صناعية كبرى</h3><p>تشارك دول مثل اليابان، ألمانيا، كندا، والولايات المتحدة في مسار الاتفاقية، بسبب ارتباط الزئبق بالصناعة والطاقة والتعدين والمنتجات الاستهلاكية.</p></div>
+            <div class="info-card"><h3>قطر</h3><p>أصبحت دولة قطر طرفًا في الاتفاقية في 4 نوفمبر 2020، وبدأت لاحقًا إجراءات تقييم أولي مرتبطة بالاتفاقية ضمن جهودها البيئية.</p></div>
+            <div class="info-card"><h3>ماذا يعني “طرف”؟</h3><p>الدولة الطرف هي الدولة التي صدّقت أو انضمت رسميًا إلى الاتفاقية، وبذلك تصبح مطالبة بتنفيذ الالتزامات الواردة فيها وفق وضعها الوطني.</p></div>
+          </div>
+          <div class="note">يمكن كتابة ذلك في البحث هكذا: انضمام دول عديدة إلى اتفاقية ميناماتا يثبت أن الزئبق خطر عالمي عابر للحدود، وأن مواجهته تحتاج إلى تعاون دولي وتشريعات وطنية وتوعية مجتمعية.</div>
+        </article>
+
+        <article class="panel" id="articles">
+          <div class="section-head">
+            <h2 class="section-title">البنود الأساسية في الاتفاقية</h2>
+            <span class="badge">تفصيل عملي للالتزامات</span>
+          </div>
+          <table class="mini-table">
+            <thead><tr><th>البند</th><th>ماذا ينظم؟</th><th>لماذا مهم؟</th></tr></thead>
+            <tbody>
+              <tr><td>مصادر الإمداد والتجارة</td><td>ينظم تعدين الزئبق الأولي وتجارة الزئبق بين الدول، ويحد من الإمدادات غير الضرورية.</td><td>تقليل كمية الزئبق المتاحة يقلل فرص دخوله في الصناعة والمنتجات والنفايات.</td></tr>
+              <tr><td>المنتجات المحتوية على الزئبق</td><td>يضع قيودًا على تصنيع واستيراد وتصدير منتجات محددة مضاف إليها الزئبق.</td><td>يقلل التعرض المنزلي والطبي والتعليمي للزئبق.</td></tr>
+              <tr><td>العمليات الصناعية</td><td>ينظم استخدام الزئبق في بعض العمليات مثل الكلور القلوي والأسيتالدهيد وغيرها.</td><td>يمنع تكرار حوادث صناعية شبيهة بميناماتا.</td></tr>
+              <tr><td>التعدين الحرفي للذهب</td><td>يلزم الدول التي لديها هذا النشاط بوضع خطط وطنية للحد من استخدام الزئبق.</td><td>التعدين الحرفي من أكبر مصادر الانبعاثات البشرية للزئبق عالميًا.</td></tr>
+              <tr><td>الانبعاثات إلى الهواء</td><td>يتعامل مع مصادر مثل محطات الطاقة بالفحم، المصاهر، الأسمنت، ومحارق النفايات.</td><td>يمنع انتقال الزئبق لمسافات بعيدة عبر الغلاف الجوي.</td></tr>
+              <tr><td>الإطلاقات إلى الماء والتربة</td><td>يتطلب تحديد المصادر واتخاذ إجراءات للحد من إطلاق الزئبق في المياه والتربة.</td><td>يمنع تحول الزئبق في البيئات المائية إلى ميثيل الزئبق.</td></tr>
+              <tr><td>التخزين والنفايات</td><td>يفرض إدارة آمنة لتخزين الزئبق والتخلص من النفايات المحتوية عليه.</td><td>يمنع التسرب إلى المياه الجوفية والسلسلة الغذائية.</td></tr>
+              <tr><td>المواقع الملوثة</td><td>يشجع على تحديد وتقييم المواقع الملوثة بالزئبق واتخاذ إجراءات للحد من مخاطرها.</td><td>يحمي السكان القريبين من مناطق التلوث القديمة.</td></tr>
+              <tr><td>الصحة والتوعية</td><td>يشجع على التوعية والتدريب وجمع المعلومات الصحية، خاصة للفئات الأكثر حساسية.</td><td>يدعم الوقاية المبكرة وحماية الأطفال والنساء الحوامل.</td></tr>
+              <tr><td>الدعم المالي والتقني</td><td>ينص على آليات مالية وبناء قدرات ونقل معرفة للدول المحتاجة.</td><td>يساعد الدول على تنفيذ الالتزامات بواقعية وعدالة.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="panel" id="products">
+          <div class="section-head">
+            <h2 class="section-title">المنتجات المحتوية على الزئبق</h2>
+            <span class="badge">منع تدريجي واستبدال آمن</span>
+          </div>
+          <p class="lead">تتعامل الاتفاقية مع منتجات مضاف إليها الزئبق، لأن كثيرًا من التعرض اليومي قد يحدث من أشياء تبدو بسيطة مثل المصابيح أو البطاريات أو أجهزة القياس القديمة.</p>
+          <div class="cards">
+            <div class="info-card"><h3>أجهزة القياس</h3><p>مثل موازين الحرارة وأجهزة قياس الضغط القديمة التي تحتوي على زئبق فلزي قد يتبخر عند الانكسار.</p></div>
+            <div class="info-card"><h3>المصابيح</h3><p>بعض مصابيح الفلورسنت والمصابيح الموفرة القديمة قد تحتوي على كميات صغيرة من الزئبق.</p></div>
+            <div class="info-card"><h3>البطاريات</h3><p>بعض أنواع البطاريات القديمة أو بطاريات الزر الصغيرة قد تكون مصدرًا للتلوث عند التخلص العشوائي.</p></div>
+            <div class="info-card"><h3>مستحضرات التجميل</h3><p>بعض كريمات تفتيح البشرة غير الآمنة قد تحتوي على مركبات زئبق خطرة، لذلك ركزت الاتفاقية على منع المنتجات الضارة.</p></div>
+          </div>
+          <div class="note">الفكرة البحثية المهمة: الاتفاقية لا تكتفي بعلاج آثار التلوث، بل تمنع دخوله من البداية عبر تقليل المنتجات المحتوية على الزئبق واستبدالها ببدائل رقمية أو آمنة.</div>
+        </article>
+
+        <article class="panel" id="emissions">
+          <div class="section-head">
+            <h2 class="section-title">الانبعاثات والإطلاقات</h2>
+            <span class="badge">هواء • ماء • تربة</span>
+          </div>
+          <p class="lead">تميّز الاتفاقية بين الانبعاثات إلى الهواء والإطلاقات إلى الماء والتربة. فالزئبق قد يخرج من المداخن الصناعية إلى الغلاف الجوي، أو يتسرب مع مياه الصرف والرواسب إلى المسطحات المائية، حيث قد يتحول لاحقًا إلى ميثيل الزئبق.</p>
+          <div class="flow">
+            <div class="flow-step">مصدر صناعي أو منتج</div>
+            <div class="flow-step">انبعاث للهواء أو إطلاق للماء</div>
+            <div class="flow-step">ترسب في التربة والبحار</div>
+            <div class="flow-step">تحول إلى ميثيل الزئبق</div>
+            <div class="flow-step">تراكم في الغذاء</div>
+          </div>
+          <table class="mini-table">
+            <thead><tr><th>المصدر</th><th>نوع الخطر</th><th>إجراء الاتفاقية</th></tr></thead>
+            <tbody>
+              <tr><td>محطات الطاقة والصناعة</td><td>انبعاث بخار وجسيمات زئبقية إلى الهواء.</td><td>استخدام أفضل التقنيات المتاحة وأفضل الممارسات البيئية.</td></tr>
+              <tr><td>الصرف الصناعي</td><td>إطلاق مركبات الزئبق إلى المياه والرواسب.</td><td>تحديد المصادر وخفض الإطلاقات ومراقبتها.</td></tr>
+              <tr><td>محارق النفايات</td><td>تحويل الزئبق إلى بخار ينتشر في الهواء.</td><td>تحسين التحكم في الانبعاثات وإدارة النفايات قبل الحرق.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="panel" id="waste">
+          <div class="section-head">
+            <h2 class="section-title">النفايات والتخزين الآمن</h2>
+            <span class="badge">أخطر مرحلة بعد الاستخدام</span>
+          </div>
+          <p class="lead">تؤكد الاتفاقية أن المنتجات المحتوية على الزئبق لا تنتهي خطورتها بعد الاستخدام، بل تبدأ مرحلة جديدة من الخطر إذا رُميت مع النفايات المنزلية أو حُرقت أو كُسرت دون إجراءات سلامة.</p>
+          <div class="cards">
+            <div class="info-card"><h3>التخزين المؤقت</h3><p>يجب حفظ المواد المحتوية على الزئبق في عبوات محكمة ومراكز متخصصة لمنع التبخر أو التسرب.</p></div>
+            <div class="info-card"><h3>النقل الآمن</h3><p>ينبغي نقل النفايات الخطرة بطريقة تمنع الكسر والخلط مع النفايات العادية.</p></div>
+            <div class="info-card"><h3>التخلص النهائي</h3><p>يتطلب مراكز معالجة أو دفن آمن تمنع وصول الزئبق إلى المياه الجوفية أو الهواء.</p></div>
+            <div class="info-card"><h3>التوعية</h3><p>توعية المجتمع بعدم رمي البطاريات والمصابيح والأجهزة القديمة في النفايات العادية.</p></div>
+          </div>
+        </article>
+
+        <article class="panel" id="gold">
+          <div class="section-head">
+            <h2 class="section-title">التعدين الحرفي واستخراج الذهب</h2>
+            <span class="badge">مصدر رئيسي للزئبق عالميًا</span>
+          </div>
+          <p class="lead">يُستخدم الزئبق في بعض مناطق التعدين الحرفي لفصل الذهب عن الصخور عبر تكوين ملغمة مع الذهب، ثم تسخين الملغمة لتبخير الزئبق وبقاء الذهب. هذه العملية خطرة جدًا لأنها تعرض العمال مباشرة لبخار الزئبق وتلوث الهواء والمياه والتربة.</p>
+          <div class="note">تطلب الاتفاقية من الدول التي يوجد لديها تعدين حرفي وصغير النطاق للذهب إعداد خطط وطنية للحد من استخدام الزئبق، وتشجيع بدائل أكثر أمانًا وتقنيات تقلل التعرض للعمال والمجتمعات المحيطة.</div>
+          <div class="flow">
+            <div class="flow-step">خلط الزئبق مع خام الذهب</div>
+            <div class="flow-step">تكوين الملغمة</div>
+            <div class="flow-step">تسخين الملغمة</div>
+            <div class="flow-step">تبخر الزئبق</div>
+            <div class="flow-step">تلوث الإنسان والبيئة</div>
+          </div>
+        </article>
+
+        <article class="panel" id="health">
+          <div class="section-head">
+            <h2 class="section-title">الصحة والفئات الأكثر حساسية</h2>
+            <span class="badge">الأجنة والأطفال أكثر تأثرًا</span>
+          </div>
+          <p class="lead">تركز الاتفاقية على حماية الصحة العامة لأن ميثيل الزئبق يؤثر بشكل خاص في الجهاز العصبي. وتعد الأجنة والأطفال من أكثر الفئات حساسية، لأن الدماغ يكون في مرحلة نمو، كما يستطيع ميثيل الزئبق عبور المشيمة والوصول إلى الجنين.</p>
+          <table class="mini-table">
+            <thead><tr><th>الفئة</th><th>سبب الحساسية</th><th>الأثر المحتمل</th></tr></thead>
+            <tbody>
+              <tr><td>الأجنة</td><td>انتقال ميثيل الزئبق عبر المشيمة.</td><td>تأثير في نمو الدماغ والجهاز العصبي.</td></tr>
+              <tr><td>الأطفال</td><td>الجهاز العصبي في مرحلة النمو.</td><td>مشكلات في التعلم والحركة والإدراك عند التعرض المرتفع.</td></tr>
+              <tr><td>الصيادون والمجتمعات الساحلية</td><td>اعتماد أكبر على الغذاء البحري.</td><td>زيادة خطر التعرض المزمن لميثيل الزئبق.</td></tr>
+              <tr><td>عمال التعدين والصناعة</td><td>التعرض المباشر لبخار الزئبق أو مركباته.</td><td>تلف عصبي أو كلوي بحسب شكل الزئبق وطريقة التعرض.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="panel" id="qatar">
+          <div class="section-head">
+            <h2 class="section-title">قطر واتفاقية ميناماتا</h2>
+            <span class="badge">استدامة وربط محلي قوي</span>
+          </div>
+          <p class="lead">أصبحت دولة قطر طرفًا في اتفاقية ميناماتا في 4 نوفمبر 2020، ويمنح ذلك البحث بُعدًا محليًا مهمًا؛ لأن قضية الزئبق ترتبط بإدارة النفايات الخطرة، وجودة البيئة، والتوعية المجتمعية، والاستدامة.</p>
+          <div class="cards">
+            <div class="info-card"><h3>رؤية بحثية قطرية</h3><p>يمكن ربط الاتفاقية بجهود دولة قطر في حماية البيئة وتحقيق التنمية المستدامة وتقليل المخاطر الناتجة عن الملوثات الخطرة.</p></div>
+            <div class="info-card"><h3>النفايات الخطرة</h3><p>تدعم الاتفاقية أهمية جمع البطاريات والمصابيح والأجهزة القديمة بطرق آمنة بدل التخلص العشوائي.</p></div>
+            <div class="info-card"><h3>التوعية المدرسية</h3><p>الحملات المدرسية تسهم في تحويل الاتفاقيات الدولية إلى سلوك يومي واضح لدى الطالبات والأسر.</p></div>
+            <div class="info-card"><h3>التكنولوجيا</h3><p>يمكن ربط الاتفاقية بفكرة مراقبة جودة المياه والحساسات والإنذار المبكر لتقليل أخطار التلوث مستقبلًا.</p></div>
+          </div>
+        </article>
+
+        <article class="panel" id="study">
+          <div class="section-head">
+            <h2 class="section-title">كيف تجعل الاتفاقية البحث أقوى؟</h2>
+            <span class="badge">من وصف المشكلة إلى تقديم حلول</span>
+          </div>
+          <p class="lead">إدخال اتفاقية ميناماتا في البحث يرفع قيمته؛ لأنها تثبت أن الموضوع ليس قصة تاريخية فقط، بل قضية عالمية لها تشريعات دولية وحلول عملية. وبذلك يصبح البحث متوازنًا بين الجانب العلمي والبيئي والصحي والتوعوي.</p>
+          <div class="cards">
+            <div class="info-card"><h3>في المقدمة</h3><p>تثبت الاتفاقية أن خطر الزئبق معترف به عالميًا ويتطلب تعاونًا دوليًا.</p></div>
+            <div class="info-card"><h3>في النتائج</h3><p>تدعم نتيجة أن الوقاية تبدأ من تقليل مصادر الزئبق وليس فقط علاج آثاره.</p></div>
+            <div class="info-card"><h3>في التوصيات</h3><p>تقوي توصيات جمع البطاريات والمصابيح والنفايات الإلكترونية والتخلص الآمن منها.</p></div>
+            <div class="info-card"><h3>في محور قطر</h3><p>تربط البحث بالاستدامة والالتزام البيئي والوعي المجتمعي داخل دولة قطر.</p></div>
+          </div>
+          <div class="note">جملة قوية للبحث: “تُظهر اتفاقية ميناماتا أن مواجهة الزئبق لا تعتمد على المعرفة العلمية وحدها، بل تحتاج إلى تشريعات ورقابة صناعية وتوعية مجتمعية وإدارة آمنة للنفايات.”</div>
+        </article>
+
+        <article class="panel" id="sources">
+          <div class="section-head">
+            <h2 class="section-title">المراجع والمصادر العلمية</h2>
+            <span class="badge">مصادر رسمية وعالمية</span>
+          </div>
+          <div class="sources">
+            <div class="source"><strong>Minamata Convention on Mercury – Official Website:</strong> نص الاتفاقية، الأطراف، الاجتماعات، والوثائق الرسمية.</div>
+            <div class="source"><strong>UNEP – Minamata Convention:</strong> معلومات عن اعتماد الاتفاقية في 2013 ودخولها حيّز التنفيذ في 2017 وأهدافها البيئية.</div>
+            <div class="source"><strong>UN Treaty Collection:</strong> الحالة الرسمية للتوقيع والتصديق والانضمام للدول الأطراف.</div>
+            <div class="source"><strong>WHO – Mercury and Health:</strong> التأثيرات الصحية للزئبق وميثيل الزئبق، خاصة على الجهاز العصبي والأطفال والأجنة.</div>
+            <div class="source"><strong>EPA – Mercury:</strong> معلومات عن مصادر التعرض للزئبق والوقاية والتعامل الآمن مع المنتجات المحتوية عليه.</div>
+            <div class="source"><strong>Qatar Minamata Initial Assessment / UNEP Event:</strong> معلومات عن ارتباط دولة قطر بالاتفاقية ومتابعة التقييم الأولي.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>موقع تفاعلي تعليمي • اتفاقية ميناماتا بشأن الزئبق • تم إعداد الصفحة من قبل المعلمة حفصة طيبي ومشاركة الطالبات المها المناعي وسلمى فراس</span>
+      <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    </footer>
+  </main>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    const progress = document.getElementById('progressBar');
+    const welcome = document.getElementById('welcome');
+    const startBtn = document.getElementById('startBtn');
+
+    function activate(id){
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+      panels.forEach(p => p.classList.toggle('active', p.id === id));
+      const index = tabs.findIndex(t => t.dataset.tab === id);
+      progress.style.width = `${((index + 1) / tabs.length) * 100}%`;
+    }
+
+    tabs.forEach(tab => tab.addEventListener('click', () => activate(tab.dataset.tab)));
+    startBtn.addEventListener('click', () => welcome.classList.add('hide'));
+
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') welcome.classList.add('hide');
+      const current = tabs.findIndex(t => t.classList.contains('active'));
+      if(e.key === 'ArrowLeft' || e.key === 'ArrowDown'){
+        const next = tabs[(current + 1) % tabs.length];
+        activate(next.dataset.tab);
+        next.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+      }
+      if(e.key === 'ArrowRight' || e.key === 'ArrowUp'){
+        const prev = tabs[(current - 1 + tabs.length) % tabs.length];
+        activate(prev.dataset.tab);
+        prev.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+      }
+    });
+
+    setTimeout(() => {
+      document.querySelector('.cover').style.transform = 'rotateY(0deg) translateY(0)';
+    }, 250);
+  </script>
+</body>
+</html>
